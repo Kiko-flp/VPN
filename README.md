@@ -86,3 +86,15 @@ sudo ./scripts/setup.sh
 ### Licencia
 
 Este proyecto se distribuye bajo la licencia **GNU General Public License v3.0 (GPL-3.0)**. Consulta el archivo [LICENSE](LICENSE) para más detalles.
+
+### Esquema de infraestructura y servicios
+
+**Leyenda:** 🟣 Importante · 🔵 Aislamiento cliente local · 🟢 Túnel cifrado
+
+```text
+Laboratorio OpenVPN (VPNBook)
+└── 🟣 Cliente Ubuntu (eno1: 172.26.10.209/16)
+    ├── 🔵 Red local / Sin túnel                       -> IP pública original (80.31.44.195)
+    └── 🟢 Túnel OpenVPN (tun3: 10.102.64.6)           -> Tráfico cifrado TCP 80/443 o UDP 53/25000
+        └── Servidor VPNBook (ca149 / fr200)           -> IP pública de salida enmascarada (5.196.64.200)
+```
