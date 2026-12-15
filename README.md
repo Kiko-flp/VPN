@@ -46,13 +46,17 @@ VPN/
 ### Uso rápido
 
 ```bash
-# 1. Preparar variables de entorno (opcional, para automatización)
+# 1. Clonar el repositorio
+git clone https://github.com/Kiko-flp/VPN.git
+cd VPN
+
+# 2. Preparar variables de entorno (opcional, para automatización)
 cp .env.example .env
 
-# 2. Instalar dependencias y preparar configuración en /etc/openvpn/client/
+# 3. Instalar dependencias y preparar configuración en /etc/openvpn/client/
 sudo ./scripts/setup.sh
 
-# 3. Verificar interfaz TUN, rutas, DNS e IP pública
+# 4. Verificar interfaz TUN, rutas, DNS e IP pública
 ./scripts/verificar.sh
 ```
 

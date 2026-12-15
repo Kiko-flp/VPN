@@ -57,6 +57,12 @@ Para ejecutar OpenVPN en segundo plano o al arranque del sistema:
    sudo systemctl enable openvpn-client@vpnbook
    ```
 
-## Automatización
+## Automatización (`scripts/setup.sh`)
 
-Consulta el script [`scripts/setup.sh`](../scripts/setup.sh) para instalar los paquetes requeridos, preparar `/etc/openvpn/client/` con los permisos adecuados y copiar el perfil seleccionado de forma reproducible.
+El script [`scripts/setup.sh`](../scripts/setup.sh) automatiza el despliegue del cliente OpenVPN de forma reproducible:
+
+1. **Control de ejecución y ayuda:** usa `set -euo pipefail`, admite `-h`/`--help` y exige privilegios `root` (`EUID -eq 0`).
+2. **Carga de configuración (`.env`):** si existe `.env` en la raíz del repositorio, lee `OVPN_PROFILE` (por defecto `vpnbook-fr200-tcp80.ovpn`), `VPN_USER` (`vpnbook`) y `VPN_PASS`.
+3. **Instalación de dependencias:** actualiza índices `apt-get` e instala `openvpn`, `curl`, `dnsutils`, `iproute2` y `tcpdump`.
+4. **Despliegue del perfil y endurecimiento:** copia el perfil seleccionado desde `config/perfiles-vpnbook/` a `/etc/openvpn/client/vpnbook.conf` con permisos `600` y añade `auth-nocache` para evitar caché de credenciales en RAM.
+5. **Gestión de credenciales:** si `VPN_PASS` está definida (distinta del valor de ejemplo), genera `/etc/openvpn/client/auth-vpnbook.txt` con permisos `600` y actualiza `auth-user-pass` para permitir arranque desatendido o mediante `systemd`; en caso contrario, mantiene la solicitud interactiva al conectar.

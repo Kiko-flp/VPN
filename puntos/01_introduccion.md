@@ -30,6 +30,4 @@ El objetivo de esta práctica del módulo **Seguridad y Alta Disponibilidad (ASI
   - Conexión interactiva y configuración preparada para servicio `systemd` (`openvpn-client@`).
   - Análisis de interfaz `tun3`, tabla de rutas, resolución DNS, cambio de IP pública y capturas reales de verificación.
   - Scripts de despliegue (`scripts/setup.sh`) y comprobación (`scripts/verificar.sh`).
-- **Fuera del alcance inicial (mejoras futuras):**
-  - Despliegue de un servidor OpenVPN propio con PKI/Easy-RSA.
-  - Configuración avanzada de *split-tunneling* o comparativa de rendimiento frente a WireGuard.
+
