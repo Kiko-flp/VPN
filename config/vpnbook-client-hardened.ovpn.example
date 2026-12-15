@@ -1,0 +1,37 @@
+# Plantilla comentada de cliente OpenVPN endurecido (basada en VPNBook FR200 TCP/80)
+# Incluye las mejoras de seguridad recomendadas en el laboratorio de Ubuntu 22.04
+
+client
+dev tun3
+proto tcp
+remote 5.196.64.200 80
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+
+# Autenticación mediante fichero externo (chmod 600) y sin caché en memoria
+auth-user-pass /etc/openvpn/client/auth-vpnbook.txt
+auth-nocache
+
+# Verificación del certificado del servidor (recomendado en producción)
+# remote-cert-tls server
+
+# Cifrado y autenticación de paquetes
+cipher AES-256-GCM
+data-ciphers AES-256-GCM:AES-128-GCM
+auth SHA256
+
+# Prevención de ataques VORACLE (deshabilitar compresión LZO)
+compress migrate
+allow-compression no
+
+# Redirección de todo el tráfico por el túnel VPN
+redirect-gateway def1
+route-delay 2
+fast-io
+pull
+verb 3
+mute 20
+
+# NOTA: Añadir aquí los bloques <ca>, <cert> y <key> del perfil .ovpn oficial.

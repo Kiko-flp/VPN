@@ -1,0 +1,37 @@
+# Variables de entorno y secretos
+.env
+.env.local
+
+# Logs y capturas de red
+*.log
+*.tsv
+*.pcap
+*.pcapng
+
+# Claves, certificados y configuración sensible
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+rclone.conf
+
+# Copias de seguridad y empaquetados
+backups/
+*.tar.gz
+*.gz
+*.zip
+
+# Bases de datos / estado en ejecución
+data/runtime_db.json
+
+# Dependencias y cachés
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+*~

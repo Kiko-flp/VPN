@@ -1,0 +1,5 @@
+# Credenciales para autenticación automática con OpenVPN (auth-user-pass)
+# Uso: copiar a /etc/openvpn/client/auth-vpnbook.txt con permisos 600
+# Línea 1: usuario | Línea 2: contraseña actual de https://www.vpnbook.com
+vpnbook
+cambia_esta_contrasena_por_la_actual
