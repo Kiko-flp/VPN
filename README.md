@@ -2,7 +2,7 @@
 
 ## OpenVPN
 
-> Práctica de laboratorio de **Seguridad y Alta Disponibilidad (ASIR)** centrada en el despliegue, configuración, análisis de rutas y verificación de un cliente **OpenVPN** en **Ubuntu 22.04 / 24.04** utilizando perfiles de **VPNBook** (`ca149` y `fr200`).
+> Práctica de laboratorio de **Seguridad y Alta Disponibilidad (ASIR)** centrada en el despliegue, configuración, análisis de rutas y verificación de un cliente **OpenVPN** en **Ubuntu 22.04 / 24.04** con perfiles de **VPNBook** (`ca149` y `fr200`), así como el despliegue de un servidor **OpenVPN en Debian 13 (AWS EC2)** con **Easy-RSA** y **Let's Encrypt** (`U2-T3`).
 
 ### Prerrequisitos
 
@@ -34,6 +34,7 @@ Laboratorio OpenVPN (VPNBook)
 2. [Arquitectura, topología y requisitos](puntos/02_arquitectura_requisitos.md)
 3. [Instalación y configuración](puntos/03_instalacion_configuracion.md)
 4. [Seguridad, pruebas y verificación](puntos/04_seguridad_verificacion.md)
+5. [Despliegue de servidor OpenVPN en AWS](puntos/05_servidor_aws_easyrsa.md)
 
 ### Uso rápido
 
