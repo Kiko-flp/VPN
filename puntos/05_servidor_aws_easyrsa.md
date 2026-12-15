@@ -10,8 +10,8 @@ Esta sección recoge la arquitectura y despliegue completo de un **servidor Open
 
 ## 1. Requisitos previos y Firewall Cloud (AWS Security Group)
 
-- Instancia **AWS EC2** con Debian 13 ("Trixie") e **IP Pública Elástica (EIP)**.
-- Dominio apuntando a la EIP (ej. `vpn.midominio.com`).
+- Instancia **AWS EC2** con Debian 13 ("Trixie") e interfaz pública `ens5`.
+- Dominio dinámico apuntando a la IP pública de la instancia (en tu entorno AWS: `kikomola.ddns.net`).
 - Par de claves SSH `.pem` (`chmod 400 clave-aws.pem`).
 
 Reglas de entrada (*Inbound*) en el **Security Group** de AWS:
@@ -61,13 +61,13 @@ sudo cp pki/ca.crt pki/dh.pem /etc/openvpn/server/
 Con el puerto `80/TCP` abierto temporalmente en el Security Group:
 
 ```bash
-sudo certbot certonly --standalone -d vpn.midominio.com
+sudo certbot certonly --standalone -d kikomola.ddns.net
 ```
 
 Crear enlaces simbólicos en `/etc/openvpn/server/` para que la renovación automática sea transparente:
 
 ```bash
-LE_PATH="/etc/letsencrypt/live/vpn.midominio.com"
+LE_PATH="/etc/letsencrypt/live/kikomola.ddns.net"
 OPENVPN_DIR="/etc/openvpn/server"
 sudo ln -s "$LE_PATH/privkey.pem" "$OPENVPN_DIR/server-le.key"
 sudo ln -s "$LE_PATH/fullchain.pem" "$OPENVPN_DIR/server-le.crt"

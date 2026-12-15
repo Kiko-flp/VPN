@@ -27,7 +27,7 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 CLIENT_NAME="${1:-}"
-OPENVPN_SERVER_DOMAIN="${2:-vpn.midominio.com}"
+OPENVPN_SERVER_DOMAIN="${2:-kikomola.ddns.net}"
 EASY_RSA_DIR="/etc/openvpn/server/easy-rsa"
 TA_KEY_PATH="/etc/openvpn/server/ta.key"
 OUT_DIR="/etc/openvpn/server"

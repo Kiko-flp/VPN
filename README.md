@@ -8,24 +8,32 @@
 
 Antes de ejecutar los scripts de despliegue, el entorno debe cumplir:
 
-- **Sistema operativo:** Ubuntu 22.04 / 24.04 (o Debian 12/13) con acceso `root` / `sudo`.
+- **Sistema operativo:** Ubuntu 22.04 / 24.04 (cliente) y Debian 13 "Trixie" en **AWS EC2** (servidor) con acceso `root` / `sudo`.
+- **DNS dinámico (AWS):** dominio `kikomola.ddns.net` apuntando a la IP pública de la instancia EC2 (interfaz `ens5`).
 - **Red / Puertos:**
-  - `22/TCP` (SSH) restringido a administración.
-  - `80/TCP` y `443/TCP` (OpenVPN sobre TCP, recomendados para evitar bloqueos de firewall).
-  - `53/UDP` y `25000/UDP` (OpenVPN sobre UDP).
-- **Paquetes requeridos:** `openvpn`, `curl`, `dnsutils`, `iproute2`, `tcpdump`.
+  - `22/TCP` (SSH) restringido a administración (`My IP`).
+  - `80/TCP` y `443/TCP` (OpenVPN TCP en VPNBook / validación ACME Let's Encrypt en AWS).
+  - `1194/UDP` (Servidor OpenVPN en AWS EC2) y `53/UDP`, `25000/UDP` (VPNBook).
+- **Paquetes requeridos:** `openvpn`, `easy-rsa`, `certbot`, `nftables`, `curl`, `dnsutils`, `iproute2`, `tcpdump`.
 - **Credenciales activas:** usuario `vpnbook` y contraseña vigente publicada en [vpnbook.com](https://www.vpnbook.com/es/howto/setup-openvpn-on-ubuntu).
 
 ### Esquema de infraestructura y servicios
 
-**Leyenda:** 🟣 Importante · 🔵 Aislamiento cliente local · 🟢 Túnel cifrado
+**Leyenda:** 🟣 Importante · 🔵 Aislamiento cliente/local · 🟢 Túnel cifrado · 🟠 Servidor AWS EC2
 
 ```text
-Laboratorio OpenVPN (VPNBook)
-└── 🟣 Cliente Ubuntu (eno1: 172.26.10.209/16)
-    ├── 🔵 Red local / Sin túnel                       -> IP pública original (80.31.44.195)
-    └── 🟢 Túnel OpenVPN (tun3: 10.102.64.6)           -> Tráfico cifrado TCP 80/443 o UDP 53/25000
-        └── Servidor VPNBook (ca149 / fr200)           -> IP pública de salida enmascarada (5.196.64.200)
+Infraestructura OpenVPN
+├── 🟣 Escenario 1: Cliente Ubuntu (VPNBook)
+│   └── Cliente Ubuntu (eno1: 172.26.10.209/16)
+│       ├── 🔵 Red local / Sin túnel                     -> IP pública original (80.31.44.195)
+│       └── 🟢 Túnel OpenVPN (tun3: 10.102.64.6)         -> Tráfico cifrado TCP 80/443 o UDP 53/25000
+│           └── Servidor VPNBook (ca149 / fr200)         -> IP pública enmascarada (5.196.64.200)
+│
+└── 🟣 Escenario 2: Servidor OpenVPN en AWS EC2 (kikomola.ddns.net)
+    └── 🟠 Instancia Debian 13 (ens5 + Security Group: 22/TCP, 80/TCP, 1194/UDP)
+        ├── Let's Encrypt (server-le.crt/key)            -> Autenticación pública del servidor
+        ├── Easy-RSA PKI (ca.crt + clientes + crl.pem)   -> Autenticación mutua mTLS + <tls-auth>
+        └── 🟢 Túnel OpenVPN (tun0: 10.8.0.0/24)         -> nftables (forward + NAT masquerade en ens5)
 ```
 
 ### Índice de contenido
